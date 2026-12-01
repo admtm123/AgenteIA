@@ -48,25 +48,35 @@ ou dados da API.
 ## Estrutura
 
 ```text
-agente-ia/
-├── .venv/                         # Ambiente virtual próprio do agente
-└── src/
-    ├── .env                       # Configurações locais; não versionar
-    ├── .env.example               # Modelo sem credenciais
-    ├── requirements.txt
-    ├── README.md
-    ├── agente_estoque/
-    │   ├── config.py              # Configuração e validação do ambiente
-    │   ├── formatting.py          # Classificação e respostas baseadas nos dados
-    │   ├── graph.py               # Estado, nós e transições do LangGraph
-    │   ├── main.py                # Interface de terminal
-    │   ├── schemas.py             # Contratos validados com Pydantic
-    │   └── tools.py               # Ferramenta HTTP de consulta
-    └── tests/
-        ├── test_config.py         # Configuração do Gemini e da chave Google
-        ├── test_graph.py          # Testes de roteamento e bloqueio
-        ├── test_tools.py          # Testes da ferramenta sem API ativa
-        └── test_scenarios.py      # Evidências dos três cenários mínimos
+AgenteIA/
+├── README.md                      # Visão geral e execução dos projetos
+├── api/
+│   └── api-estoque/               # API FastAPI simulada, integrada ao agente
+│       ├── app/                   # Rotas, modelos e serviços da API
+│       ├── data/                  # Dados JSON dos produtos
+│       ├── scripts/               # Utilitários da API
+│       ├── tests/                 # Testes da API
+│       ├── requirements.txt       # Dependências próprias da API
+│       └── README.md              # Documentação específica da API
+└── agente-ia/
+    ├── .venv/                     # Ambiente virtual próprio do agente
+    └── src/
+        ├── .env                   # Configurações locais; não versionar
+        ├── .env.example           # Modelo sem credenciais
+        ├── requirements.txt       # Dependências próprias do agente
+        ├── README.md              # Documentação detalhada do agente
+        ├── agente_estoque/
+        │   ├── config.py          # Configuração e validação do ambiente
+        │   ├── formatting.py      # Classificação e respostas baseadas nos dados
+        │   ├── graph.py           # Estado, nós e transições do LangGraph
+        │   ├── main.py            # Interface de terminal
+        │   ├── schemas.py         # Contratos validados com Pydantic
+        │   └── tools.py           # Ferramenta HTTP de consulta
+        └── tests/
+            ├── test_config.py     # Configuração do Gemini e da chave Google
+            ├── test_graph.py      # Testes de roteamento e bloqueio
+            ├── test_tools.py      # Testes da ferramenta sem API ativa
+            └── test_scenarios.py  # Evidências dos três cenários mínimos
 ```
 
 ## Arquitetura e fluxo do agente
@@ -119,6 +129,22 @@ Execute os comandos na raiz do repositório, que contém as pastas `api` e
 `agente-ia`. Se o executável `python` não estiver no `PATH`, substitua `python`
 pelo caminho completo do interpretador selecionado no VS Code.
 
+O agente e a API são projetos separados e usam ambientes virtuais independentes.
+
+### API de estoque
+
+Consulte o [README da API de Estoque](api/api-estoque/README.md) para detalhes
+dos endpoints, dados, testes e demais instruções específicas.
+
+```powershell
+cd .\api\api-estoque
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r .\requirements.txt
+```
+
+### Agente de IA
+
 ```powershell
 cd .\agente-ia
 python -m venv .venv
@@ -134,16 +160,13 @@ Você pode criar uma chave no [Google AI Studio](https://aistudio.google.com/api
 Nunca salve uma chave real no código, no `.env.example` ou em um commit. Se uma
 chave foi exposta, revogue-a no provedor e use uma nova.
 
-Para as dependências e instruções específicas da API, consulte o
-[README da API](../../api/api-estoque/README.md). O agente e a API usam
-ambientes/dependências separados.
-
 ## Executar
 
 Inicie a API em um terminal separado, sem modificar o projeto dela:
 
 ```powershell
 cd .\api\api-estoque
+.\.venv\Scripts\Activate.ps1
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
